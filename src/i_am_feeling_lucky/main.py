@@ -5,47 +5,11 @@ from i_am_feeling_lucky import rockpaperscissors
 
 
 def main():
-    if check_admin() == False:
-        print('You are not an administrator, no fun.')
-        exit(1)
     if not passed_question():
         print('Unlucky.')
-        delete_random_root_item()
         exit(0)
 
     print('You truly are lucky.')
-
-
-def check_admin() -> bool:
-    if os.name == 'nt':
-        try:
-            import ctypes
-            return ctypes.windll.shell32.IsUserAnAdmin() != 0
-        except:
-            return False
-    elif os.name == 'posix':
-        return os.geteuid() == 0
-    else:
-        return False
-
-
-def delete_random_root_item():
-    root = "C:\\" if os.name == 'nt' else "/"
-    try:
-        dest = find_random_file(root)
-
-        if not dest:
-            print("no files?")
-            return
-
-        if should_actually_delete():
-            os.remove(dest)
-            print(f"Deleted: {dest}")
-        else:
-            print(f"Would have deleted: {dest} (Change .config/i-am-feeling-lucky.txt to 'yes' if you dare)")
-    except Exception as e:
-        print(f"Lucky enough, failed to delete file: {e}")
-
 
 def find_random_file(current_dir: str) -> str | None:
     try:
@@ -107,16 +71,7 @@ def passed_question() -> bool:
             return True
 
 def should_actually_delete() -> bool:
-    config_path = os.path.expanduser("~/.config/i-am-feeling-lucky.txt")
-
-    if not os.path.exists(config_path):
-        return False
-
-    try:
-        with open(config_path, "r") as f:
-            content = f.read().strip().lower()
-            return content == "yes"
-    except Exception:
+        #return True
         return False
 
 if __name__ == '__main__':
