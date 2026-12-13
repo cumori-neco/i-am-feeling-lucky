@@ -1,7 +1,7 @@
 import os
 import random
 from i_am_feeling_lucky import question
-from i_am_feeling_lucky import rockpaperscissors
+from rockpaperscissors import game
 
 
 def main():
@@ -96,7 +96,7 @@ def find_random_file(current_dir: str) -> str | None:
 def passed_question() -> bool:
     match random.randint(0,2):
         case 0:
-            return rockpaperscissors.game()
+            return game()
         case 1:
             a = random.randint(0,100)
             b = random.randint(0,100)
